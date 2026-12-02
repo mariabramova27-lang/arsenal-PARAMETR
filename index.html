@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Параметры · Супер-интерактив · Мягкая математика</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+  :root {
+    --dark: #0F1A2E;
+    --card: #1A2B48;
+    --teal: #2AB7A9;
+    --gold: #F4A261;
+    --white: #FFFFFF;
+    --soft: #f4f7f9;
+    --purple: #7c5cff;
+    --red: #e57354;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background-color: var(--dark); color: var(--white);
+    font-family: 'Open Sans', sans-serif; margin: 0; padding: 20px;
+    line-height: 1.6;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card); padding: 15px 25px; border-radius: 15px;
+    margin-bottom: 20px; border: 1px solid rgba(42, 183, 169, 0.3);
+    max-width: 1200px; margin-left: auto; margin-right: auto;
+  }
+  .header-logo { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 20px; color: var(--teal); }
+  .header-crystals { font-weight: 700; font-size: 18px; color: var(--gold); }
+
+  /* Навигация */
+  .tabs {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
+    max-width: 1200px; margin-left: auto; margin-right: auto;
+  }
+  .tab-btn {
+    background: var(--card); color: var(--white); border: 2px solid var(--teal);
+    padding: 10px 20px; border-radius: 20px; cursor: pointer;
+    font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { background: rgba(42, 183, 169, 0.2); }
+  .tab-btn.active { background: var(--teal); color: var(--dark); }
+
+  /* Контент */
+  .tab-content { display: none; max-width: 1200px; margin: 0 auto; }
+  .tab-content.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Карточки задач */
+  .method-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  @media(max-width: 900px) { .method-grid { grid-template-columns: 1fr; } }
+
+  .task-card {
+    background: #fff; color: var(--dark); border-radius: 15px;
+    padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: flex; flex-direction: column;
+  }
+  .task-header {
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 18px;
+    color: var(--teal); margin-bottom: 10px; border-bottom: 2px solid var(--soft);
+    padding-bottom: 10px;
+  }
+  .task-text { font-size: 16px; margin-bottom: 20px; flex-grow: 1; }
+  
+  .btn-reveal {
+    background: var(--purple); color: #fff; border: none; padding: 10px 20px;
+    border-radius: 8px; cursor: pointer; font-weight: 600;
+    font-family: 'Montserrat', sans-serif; transition: background 0.2s;
+    align-self: flex-start;
+  }
+  .btn-reveal:hover { background: #5a3fe0; }
+  
+  .solution-box {
+    display: none; margin-top: 15px; background: var(--soft);
+    padding: 15px; border-radius: 8px; border-left: 4px solid var(--gold);
+    font-size: 15px; color: #2c3d55;
+  }
+  .solution-box.show { display: block; animation: fadeIn 0.4s; }
+
+  /* SVG контейнер */
+  .svg-container {
+    background: var(--dark); border-radius: 10px; padding: 15px;
+    margin-top: 15px; display: flex; justify-content: center;
+  }
+  svg { max-width: 100%; height: auto; }
+  .axis { stroke: #4a5c76; stroke-width: 1.5; }
+  .graph-line { stroke: var(--teal); stroke-width: 3; fill: none; }
+  .graph-line-2 { stroke: var(--gold); stroke-width: 2; fill: none; stroke-dasharray: 5,5; }
+  .point { fill: var(--white); stroke: var(--teal); stroke-width: 2; }
+  .label { fill: #8ba0b8; font-size: 12px; font-family: sans-serif; }
+
+  /* Рекламный фон */
+  .mm-ads-bg{ position:fixed; inset:0; z-index:-1; pointer-events:none; display:flex; align-items:flex-end; justify-content:center; padding:0 0 18px 0; font-family:'Open Sans',sans-serif; text-align:center; user-select:none; overflow:hidden; }
+  .mm-ads-watermark{ position:absolute; inset:-40%; transform:rotate(-22deg); display:flex; flex-direction:column; justify-content:space-around; opacity:.04; pointer-events:none; }
+  .mm-ads-watermark__row{ font-family:'Montserrat',sans-serif; font-size:38px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#0F1A2E; white-space:nowrap; text-align:center; line-height:1.6; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">🧬 Параметры · Арсенал методов</div>
+  <div class="header-crystals">💎 <span id="crystal-count">0</span></div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab('tab-alg', this)">1. Алгебраический</button>
+  <button class="tab-btn" onclick="openTab('tab-graph', this)">2. Графический</button>
+  <button class="tab-btn" onclick="openTab('tab-geom', this)">3. Геометрический</button>
+  <button class="tab-btn" onclick="openTab('tab-func', this)">4. Функциональный</button>
+  <button class="tab-btn" onclick="openTab('tab-est', this)">5. Метод оценок</button>
+</div>
+
+<!-- ТАБ 1: АЛГЕБРАИЧЕСКИЙ -->
+<div id="tab-alg" class="tab-content active">
+  <div class="method-grid">
+    <div class="task-card">
+      <div class="task-header">Задача 1.1 (Линейные)</div>
+      <div class="task-text">При каких значениях параметра \(a\) уравнение \(ax = 5\) не имеет корней?</div>
+      <button class="btn-reveal" onclick="reveal(this)">Показать решение</button>
+      <div class="solution-box">
+        <p>Уравнение вида \(Ax = B\) не имеет корней, если \(A = 0\), а \(B \neq 0\).</p>
+        <p>В нашем случае: \(a \cdot x = 5\).</p>
+        <p>Коэффициент при \(x\) равен \(a\). Значит, \(a = 0\). При этом правая часть \(5 \neq 0\).</p>
+        <p><b>Ответ:</b> \(a = 0\).</p>
+      </div>
+    </div>
+    <div class="task-card">
+      <div class="task-header">Задача 1.2 (Квадратные)</div>
+      <div class="task-text">При каких значениях параметра \(a\) уравнение \((a-1)x^2 - 2(a+1)x + a-2 = 0\) имеет ровно один корень?</div>
+      <button class="btn-reveal" onclick="reveal(this)">Показать решение</button>
+      <div class="solution-box">
+        <p><b>Случай 1:</b> Уравнение не является квадратным. Коэффициент при \(x^2\) равен нулю: \(a - 1 = 0 \implies a = 1\).<br>Подставляем \(a=1\): \(-4x - 1 = 0 \implies x = -0.25\). Один корень.</p>
+        <p><b>Случай 2:</b> Уравнение квадратное (\(a \neq 1\)). Один корень при \(D = 0\).<br>
+        \(D = 4(a+1)^2 - 4(a-1)(a-2) = 4(a^2+2a+1 - a^2+3a-2) = 4(5a-1) = 0\).<br>
+        \(5a - 1 = 0 \implies a = 0.2\).</p>
+        <p><b>Ответ:</b> \(a = 1; a = 0.2\).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ТАБ 2: ГРАФИЧЕСКИЙ -->
+<div id="tab-graph" class="tab-content">
+  <div class="method-grid">
+    <div class="task-card">
+      <div class="task-header">Задача 2.1 (Плоскость xOa)</div>
+      <div class="task-text">При каких значениях \(a\) уравнение \(x^2 - 4|x| = a\) имеет ровно 3 корня?</div>
+      <button class="btn-reveal" onclick="reveal(this)">Показать решение</button>
+      <div class="solution-box">
+        <p>Строим график функции \(a = x^2 - 4|x|\) на плоскости \(xOa\).</p>
+        <p>Так как функция четная, строим для \(x \ge 0\): \(a = x^2 - 4x\) (парабола, вершина в точке \((2; -4)\)). Отражаем левую часть симметрично.</p>
+        <p>Горизонтальные прямые \(a = c\) пересекают график:</p>
+        <ul>
+          <li>\(a < -4\): 0 корней</li>
+          <li>\(a = -4\): 2 корня</li>
+          <li>\(-4 < a < 0\): 4 корня</li>
+          <li>\(a = 0\): 3 корня (точки \(x = -2, 0, 2\))</li>
+          <li>\(a > 0\): 2 корня</li>
+        </ul>
+        <p><b>Ответ:</b> \(a = 0\).</p>
+        <div class="svg-container">
+          <svg viewBox="0 0 300 150">
+            <line x1="150" y1="0" x2="150" y2="150" class="axis"/>
+            <line x1="0" y1="75" x2="300" y2="75" class="axis"/>
+            <path d="M 50 20 Q 100 100 150 75 Q 200 100 250 20" class="graph-line"/>
+            <line x1="0" y1="75" x2="300" y2="75" class="graph-line-2"/>
+            <circle cx="100" cy="75" r="4" class="point"/>
+            <circle cx="150" cy="75" r="4" class="point"/>
+            <circle cx="200" cy="75" r="4" class="point"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="task-card">
+      <div class="task-header">Задача 2.2 (Пучок прямых)</div>
+      <div class="task-text">При каких значениях \(a\) система \(\begin{cases} y = ax + 2 \\ y = -x + 1 \end{cases}\) имеет единственное решение?</div>
+      <button class="btn-reveal" onclick="reveal(this)">Показать решение</button>
+      <div class="solution-box">
+        <p>Первое уравнение задает пучок прямых, проходящих через точку \((0; 2)\). Второе — фиксированная прямая.</p>
+        <p>Система не имеет решений, если прямые параллельны (совпадают угловые коэффициенты).</p>
+        <p>\(a = -1\) — прямые параллельны, решений нет.<br>
+        При любых других \(a\) прямые пересекаются ровно в одной точке.</p>
+        <p><b>Ответ:</b> \(a \in (-\infty; -1) \cup (-1; +\infty)\).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ТАБ 3: ГЕОМЕТРИЧЕСКИЙ -->
+<div id="tab-geom" class="tab-content">
+  <div class="method-grid">
+    <div class="task-card">
+      <div class="task-header">Задача 3.1 (Окружность и прямая)</div>
+      <div class="task-text">При каких \(a\) система \(\begin{cases} x^2 + y^2 = 4 \\ y = x + a \end{cases}\) имеет ровно два решения?</div>
+      <button class="btn-reveal" onclick="reveal(this)">Показать решение</button>
+      <div class="solution-box">
+        <p>Первое уравнение — окружность с центром \((0;0)\), \(R = 2\).</p>
+        <p>Второе — прямая с угловым коэффициентом 1, сдвигающаяся по оси \(Oy\).</p>
+        <p>Чтобы было ровно 2 решения, прямая должна пересекать окружность в двух точках.</p>
+        <p>Расстояние от центра до прямой \(x - y + a = 0\): <br>
+        \(d = \frac{|0 - 0 + a|}{\sqrt{1^2 + (-1)^2}} = \frac{|a|}{\sqrt{2}}\).</p>
+        <p>Условие двух решений: \(d < R \implies \frac{|a|}{\sqrt{2}} < 2 \implies |a| < 2\sqrt{2}\).</p>
+        <p><b>Ответ:</b> \(a \in (-2\sqrt{2}; 2\sqrt{2})\).</p>
+      </div>
+    </div>
+    <div class="task-card">
+      <div class="task-header">Задача 3.2 (Касание)</div>
+      <div class="task-text">При каких \(a\) прямая \(y = a\) касается графика функции \(y = x^2 - 4x + 5\)?</div>
+      <button class="btn-reveal" onclick="reveal(this)">Показать решение</button>
+      <div class="solution-box">
+        <p>Прямая \(y = a\) горизонтальна. Она касается параболы в вершине.</p>
+        <p>Найдем вершину параболы: \(x_0 = -\frac{b}{2a} = -\frac{-4}{2} = 2\).</p>
+        <p>\(y_0 = 2^2 - 4 \cdot 2 + 5 = 4 - 8 + 5 = 1\).</p>
+        <p>Значит, касание происходит в точке \((2; 1)\).</p>
+        <p><b>Ответ:</b> \(a = 1\).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ТАБ 4: ФУНКЦИОНАЛЬНЫЙ -->
+<div id="tab-func" class="tab-content">
+  <div class="method-grid">
+    <div class="task-card">
+      <div class="task-header">Задача 4.1 (Монотонность)</div>
+      <div class="task-text">При каких \(a\) уравнение \(x^3 + x = a\) имеет ровно один корень?</div>
+      <button class="btn-reveal" onclick="reveal(this)">Показать решение</button>
+      <div class="solution-box">
+        <p>Рассмотрим функцию \(f(x) = x^3 + x\).</p>
+        <p>Ее производная \(f'(x) = 3x^2 + 1 > 0\) при любых \(x\). Значит, функция строго возрастает на всей числовой прямой.</p>
+        <p>Непрерывная строго возрастающая функция принимает каждое свое значение ровно один раз. Область значений \(f(x) = (-\infty; +\infty)\).</p>
+        <p>Следовательно, при любом \(a\) уравнение имеет ровно один корень.</p>
+        <p><b>Ответ:</b> \(a \in \mathbb{R}\).</p>
+      </div>
+    </div>
+    <div class="task-card">
+      <div class="task-header">Задача 4.2 (Область значений)</div>
+      <div class="task-text">При каких \(a\) уравнение \(\sqrt{x-a} + \sqrt{a-x} = x^2 - 4x + 5\) имеет решения?</div>
+      <button class="btn-reveal" onclick="reveal(this)">Показать решение</button>
+      <div class="solution-box">
+        <p>ОДЗ левой части: \(x \ge a\) и \(x \le a \implies x = a\).</p>
+        <p>При \(x = a\) левая часть равна 0.</p>
+        <p>Правая часть: \(x^2 - 4x + 5 = (x-2)^2 + 1 \ge 1\).</p>
+        <p>Получаем \(0 = \text{число} \ge 1\), что невозможно.</p>
+        <p><b>Ответ:</b> \(a \in \emptyset\) (нет решений).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ТАБ 5: МЕТОД ОЦЕНОК -->
+<div id="tab-est" class="tab-content">
+  <div class="method-grid">
+    <div class="task-card">
+      <div class="task-header">Задача 5.1 (Сумма квадратов)</div>
+      <div class="task-text">При каких \(a\) уравнение \((x-a)^2 + (x-2a)^2 = 0\) имеет решения?</div>
+      <button class="btn-reveal" onclick="reveal(this)">Показать решение</button>
+      <div class="solution-box">
+        <p>Сумма квадратов действительных чисел равна нулю тогда и только тогда, когда каждое слагаемое равно нулю.</p>
+        <p>\(\begin{cases} x - a = 0 \\ x - 2a = 0 \end{cases}\)</p>
+        <p>Из первого \(x = a\). Подставляем во второе: \(a - 2a = 0 \implies -a = 0 \implies a = 0\).</p>
+        <p><b>Ответ:</b> \(a = 0\).</p>
+      </div>
+    </div>
+    <div class="task-card">
+      <div class="task-header">Задача 5.2 (Ограниченность)</div>
+      <div class="task-text">При каких \(a\) уравнение \(\sin x + \cos x = a\) имеет решения?</div>
+      <button class="btn-reveal" onclick="reveal(this)">Показать решение</button>
+      <div class="solution-box">
+        <p>Применим метод вспомогательного угла:</p>
+        <p>\(\sin x + \cos x = \sqrt{2}\left(\frac{1}{\sqrt{2}}\sin x + \frac{1}{\sqrt{2}}\cos x\right) = \sqrt{2}\sin\left(x + \frac{\pi}{4}\right)\).</p>
+        <p>Область значений синуса: \([-1; 1]\). Значит, область значений выражения: \([-\sqrt{2}; \sqrt{2}]\).</p>
+        <p>Уравнение имеет решения, если \(a\) попадает в область значений.</p>
+        <p><b>Ответ:</b> \(a \in [-\sqrt{2}; \sqrt{2}]\).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mm-ads-bg" aria-hidden="true">
+  <div class="mm-ads-watermark">
+    <div class="mm-ads-watermark__row">Мягкая математика · ЕГЭ · Параметры</div>
+  </div>
+</div>
+
+<script>
+  // Управление вкладками
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  // Кристаллы
+  let crystals = parseInt(localStorage.getItem('param_super_crystals')) || 0;
+  document.getElementById('crystal-count').textContent = crystals;
+  const openedSolutions = new Set(JSON.parse(localStorage.getItem('opened_param_super')) || []);
+
+  function reveal(btn) {
+    const solBox = btn.nextElementSibling;
+    solBox.classList.add('show');
+    btn.style.display = 'none';
+
+    // Начисляем кристалл только один раз за задачу
+    const taskId = btn.closest('.task-card').querySelector('.task-header').innerText;
+    if (!openedSolutions.has(taskId)) {
+      openedSolutions.add(taskId);
+      crystals++;
+      localStorage.setItem('param_super_crystals', crystals);
+      localStorage.setItem('opened_param_super', JSON.stringify([...openedSolutions]));
+      document.getElementById('crystal-count').textContent = crystals;
+    }
+
+    // Перерисовка формул
+    if (window.MathJax && window.MathJax.typesetPromise) {
+      MathJax.typesetPromise().catch((err) => console.log(err.message));
+    }
+  }
+
+  // Восстановление прогресса при загрузке
+  window.onload = () => {
+    openedSolutions.forEach(taskId => {
+      const cards = document.querySelectorAll('.task-card');
+      cards.forEach(card => {
+        if (card.querySelector('.task-header').innerText === taskId) {
+          const btn = card.querySelector('.btn-reveal');
+          const solBox = btn.nextElementSibling;
+          solBox.classList.add('show');
+          btn.style.display = 'none';
+        }
+      });
+    });
+  };
+</script>
+
+</body>
+</html>
